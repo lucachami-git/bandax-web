@@ -28,6 +28,7 @@ export interface ProductoDetalle {
   catalogs: ProductCatalog[];
   videos: ProductVideo[];
   industries?: string[];
+  novedades?: { title: string; description: string }[];
 }
 
 export const WHATSAPP_NUMBER = "5491159041115";
@@ -98,34 +99,40 @@ export const productos: ProductoDetalle[] = [
     slug: "bandas-modulares",
     name: "Bandas Plásticas Modulares",
     shortDescription: "Sistema modular de fácil reemplazo por tramo. Ideal para líneas de producción con curvas y elevaciones.",
-    fullDescription: "Nuestro portafolio cuenta con el catálogo completo de Scanbelt, uno de los fabricantes líderes a nivel mundial de bandas modulares plásticas, establecida en la década de 1980 en Hjørring, Dinamarca. Como representantes en la región, apoyados en su trayectoria y experiencia técnica, en Bandax buscamos una solución para cada etapa de tu proceso productivo. Ofrecemos el catálogo más extenso y flexible de bandas modulares plásticas del mercado, con soluciones para giros, tramos rectos, elevaciones y espirales de congelación, cubriendo las necesidades de la industria alimenticia, automotriz, de empaque y panificadoras.",
-    heroImage: "/images/productos/modulares-header.jpg",
+    fullDescription: "Nuestro portafolio cuenta con el catálogo completo de Scanbelt, uno de los fabricantes líderes a nivel mundial de bandas modulares plásticas, establecida en la década de 1980 en Hjørring, Dinamarca. Como representantes en la región, apoyados en su trayectoria y experiencia técnica, en Bandax buscamos una solución para cada etapa de tu proceso productivo. Ofrecemos el catálogo más extenso y flexible de bandas modulares plásticas del mercado, con soluciones para giros, tramos rectos, elevaciones y espirales de congelación, cubriendo las necesidades de la industria alimenticia, automotriz, de empaque y panificadoras.\n\nTodas nuestras bandas son \"easy to clean\", de fácil limpieza, entre las más higiénicas del mercado, aun en paso 12,5 mm donde la geometría fina del módulo dificulta la sanitización. Disponibles en diferentes tonos —blanco, natural y azul— y materiales —polipropileno, polietileno y acetal— para adaptarse mejor a las necesidades puntuales de cada industria. Todo el catálogo está protegido por el Registro de Diseño de la Unión Europea, y certificación FDA, lo que garantiza un desarrollo de ingeniería propio y no replicado por fabricantes genéricos.",
+    heroImage: "/images/productos/modulares-footer.png",
     brand: "ScanBelt",
     brandDescription: "Fabricante europeo especializado en bandas modulares plásticas para industria alimenticia y logística.",
+    novedades: [
+      {
+        title: "Sistema Self-Lock",
+        description: "Permite un desarme fácil y rápido para limpieza, ahorrando tiempo y prescindiendo de clips de anclaje, con una varilla de una sola pieza patentada por Scanbelt: mayor fuerza de tracción, y menos mantenimiento y desgaste en varillas y clips.",
+      },
+    ],
     models: [
       {
-        name: "S101 de Polipropileno Azul",
+        name: "S.101 — Bandas Radiales",
         image: "/images/productos/lineas/modulares-s101-pp.png",
-        description: "Banda radial modular doble línea. Mantiene posición durante curvas para rebanado automático. Permite enfriar y transportar panes de hamburguesas y productos similares.",
-        applications: ["Panificados", "Rebanado automático", "Enfriado"],
+        description: "Banda radial abierta de paso 25 con un factor de colapso muy bajo (1,5 veces el ancho de banda), que permite un espiral más compacto y ahorro de espacio en planta, manteniendo la posición de los productos en las curvas y en líneas rectas. Su área abierta del 57% habilita aplicaciones de enfriamiento y congelado donde se necesita buena circulación de aire alrededor del producto.",
+        applications: ["Espirales", "Curvas", "Enfriado/Congelado"],
       },
       {
-        name: "S101 POM Azul",
+        name: "S.12 — Paso Mínimo para Transportes Ligeros y Transferencias",
         image: "/images/productos/lineas/modulares-s101-pom.png",
-        description: "Sistema de baja fricción antiadherente con giro freezer radial. Especial para congelado y transporte de langostinos y mariscos.",
-        applications: ["Congelado", "Empaque", "Mariscos"],
+        description: "Banda de paso muy pequeño que puede girar en punteras (nose bar) de 14 mm de diámetro, logrando transferencias entre bandas y equipos más compactas y reduciendo el «punto muerto» donde el producto no está soportado. Pensada específicamente para panificación, mariscos en enfriamiento/congelado y producción láctea, donde el producto es liviano, delicado y necesita transferencias muy suaves y precisas.",
+        applications: ["Panificación", "Mariscos", "Láctea"],
       },
       {
-        name: "S.50-808 Easy Clean",
+        name: "S.50-808 — Paso 50 Flat Top Cerrada, Carga Media, Súper Higiénica",
         image: "/images/productos/lineas/modulares-s50-808.png",
-        description: "Sistema bermellón para fritador de papas bastón. Material resistente al impacto que soporta cortes repetitivos con fácil limpieza.",
-        applications: ["Fritura", "Corte", "Procesamiento"],
+        description: "Banda flat top cerrada de paso 50 con sistema «easy to clean» que cumple todas las demandas modernas de limpieza. Resistencia a la tracción: PE 1200 kg/m, PP 1400 kg/m y POM 2060 kg/m de ancho, con variantes según la carga. Versiones: S.50-808F con superficie de fricción para pendientes e inclinaciones, y FlexiTop de dos componentes (base de nylon + tapa termoplástica) para corte y trimming de carne sobre la banda. Amplia variedad de accesorios: tacos rectos, bent flight y scoop flight, y guardas laterales para transporte de cereales, frutas y frutos secos.",
+        applications: ["Súper higiénica", "Carga media", "Easy to clean"],
       },
       {
-        name: "S.25-800",
+        name: "S.50-900 Heavy Duty y S.75 Super Heavy Duty — Cargas Pesadas",
         image: "/images/productos/lineas/modulares-s25-800.png",
-        description: "Diseñadas para productos empacados en finales de línea. Fáciles de limpiar y resistentes a la abrasión, mantienen el engranaje ideal para etiquetado.",
-        applications: ["Finales de línea", "Empaque", "Etiquetado"],
+        description: "Las bandas de mayor capacidad de tracción de la gama Scanbelt, con superficie superior cerrada plana y perforada, diseñadas para transporte pesado y súper pesado, calificadas para tránsito de autos y personas. Su fuerza de tracción muy alta permite construir transportadores más largos de lo que antes era posible.",
+        applications: ["Carga pesada", "Heavy duty", "Tránsito autos/personas"],
       },
     ],
     catalogs: [

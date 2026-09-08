@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { getProducto, productos, WHATSAPP_NUMBER } from "@/data/productos";
 import Image from "next/image";
 import Link from "next/link";
-import { FileDown, ArrowLeft, Phone, Mail } from "lucide-react";
+import { FileDown, ArrowLeft, Phone, Mail, Sparkles } from "lucide-react";
 import type { Metadata } from "next";
 
 interface Props {
@@ -97,13 +97,34 @@ export default async function ProductoPage({ params }: Props) {
                   {product.brand}
                 </span>
               )}
-              <p className="text-lg text-slate-700 leading-relaxed">
-                {product.fullDescription}
-              </p>
+              <div className="space-y-4">
+                {product.fullDescription.split("\n\n").map((para, i) => (
+                  <p key={i} className="text-lg text-slate-700 leading-relaxed">
+                    {para}
+                  </p>
+                ))}
+              </div>
               {product.brandDescription && (
                 <p className="mt-4 text-slate-500 leading-relaxed">
                   {product.brandDescription}
                 </p>
+              )}
+
+              {product.novedades && product.novedades.length > 0 && (
+                <div className="mt-8 rounded-2xl border border-blue-100 bg-blue-50/60 p-6">
+                  <div className="flex items-center gap-2 mb-4">
+                    <Sparkles size={18} className="text-blue-700" />
+                    <h2 className="text-lg font-black text-slate-900">Novedades</h2>
+                  </div>
+                  <div className="space-y-4">
+                    {product.novedades.map((item) => (
+                      <div key={item.title}>
+                        <h3 className="font-bold text-blue-800 mb-1">{item.title}</h3>
+                        <p className="text-slate-700 leading-relaxed">{item.description}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               )}
             </div>
 
