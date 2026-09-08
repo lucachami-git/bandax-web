@@ -98,7 +98,7 @@ export const productos: ProductoDetalle[] = [
     slug: "bandas-modulares",
     name: "Bandas Plásticas Modulares",
     shortDescription: "Sistema modular de fácil reemplazo por tramo. Ideal para líneas de producción con curvas y elevaciones.",
-    fullDescription: "Las bandas modulares plásticas de Bandax ofrecen un sistema de reemplazo por tramos individuales, lo que reduce tiempos de parada y costos de mantenimiento. Aptas para aplicaciones en frío, curvas, elevaciones y procesos de limpieza intensivos.",
+    fullDescription: "Nuestro portafolio cuenta con el catálogo completo de Scanbelt, uno de los fabricantes líderes a nivel mundial de bandas modulares plásticas, establecida en la década de 1980 en Hjørring, Dinamarca. Como representantes en la región, apoyados en su trayectoria y experiencia técnica, en Bandax buscamos una solución para cada etapa de tu proceso productivo. Ofrecemos el catálogo más extenso y flexible de bandas modulares plásticas del mercado, con soluciones para giros, tramos rectos, elevaciones y espirales de congelación, cubriendo las necesidades de la industria alimenticia, automotriz, de empaque y panificadoras.",
     heroImage: "/images/productos/modulares-header.jpg",
     brand: "ScanBelt",
     brandDescription: "Fabricante europeo especializado en bandas modulares plásticas para industria alimenticia y logística.",
