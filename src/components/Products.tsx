@@ -74,6 +74,14 @@ const products: Product[] = [
     image: "/images/productos/transmision-02.jpg",
     slug: "accesorios",
   },
+  {
+    name: "Elementos de Protección Personal",
+    description:
+      "Guantes de seguridad y ropa de protección Ansell. Protección química, contra cortes, abrasión y partículas.",
+    color: "red",
+    image: "/images/productos/epp-header.jpg",
+    slug: "proteccion-personal",
+  },
 ];
 
 const ringMap: Record<string, string> = {
@@ -85,6 +93,7 @@ const ringMap: Record<string, string> = {
   green:  "ring-green-100",
   yellow: "ring-yellow-100",
   orange: "ring-orange-100",
+  red:    "ring-red-100",
 };
 
 const WHATSAPP = "https://wa.me/5491159041115?text=Hola%2C%20quisiera%20consultar%20sobre%20sus%20productos.";

@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { getProducto, productos, WHATSAPP_NUMBER } from "@/data/productos";
 import Image from "next/image";
 import Link from "next/link";
-import { FileDown, ArrowLeft, Phone, Mail, Sparkles } from "lucide-react";
+import { FileDown, ArrowLeft, Phone, Mail, Sparkles, ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
 
 interface Props {
@@ -167,6 +167,17 @@ export default async function ProductoPage({ params }: Props) {
                             </span>
                           ))}
                         </div>
+                      )}
+                      {model.url && (
+                        <a
+                          href={model.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:text-blue-900 transition-colors"
+                        >
+                          Ver ficha en Ansell
+                          <ExternalLink size={12} />
+                        </a>
                       )}
                       </div>
                     </div>
