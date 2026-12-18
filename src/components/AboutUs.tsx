@@ -9,7 +9,7 @@ const capacidades = [
 ];
 
 const badges = [
-  { icon: Award, text: "30 años de trayectoria" },
+  { icon: Award, text: "Más de 30 años de trayectoria" },
   { icon: Globe, text: "Cobertura nacional" },
   { icon: Star, text: "Marcas líderes mundiales" },
   { icon: MapPin, text: "Buenos Aires + envíos" },
@@ -25,7 +25,7 @@ export default function AboutUs() {
             <div className="rounded-3xl overflow-hidden bg-blue-700 p-10 relative">
               <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/30 rounded-full blur-3xl pointer-events-none" />
               <p className="relative text-sm font-semibold uppercase tracking-widest text-blue-200 mb-4">
-                Desde 1994
+                Desde 1993
               </p>
               <blockquote className="relative text-2xl sm:text-3xl font-bold text-white leading-snug">
                 "Trabajamos día a día para que su planta nunca se detenga."
@@ -57,7 +57,7 @@ export default function AboutUs() {
               Quiénes somos
             </p>
             <h2 className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-              30 años construyendo{" "}
+              Más de 30 años construyendo{" "}
               <span className="text-blue-600">confianza industrial</span>
             </h2>
             <p className="mt-6 text-lg text-slate-600 leading-relaxed">

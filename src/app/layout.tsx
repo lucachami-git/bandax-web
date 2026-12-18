@@ -22,7 +22,7 @@ const lato = Lato({
 
 const TITLE = "Bandax Argentina | Bandas Transportadoras y Correas de Transmisión";
 const DESCRIPTION =
-  "30 años de experiencia en bandas transportadoras, bandas modulares, de poliuretano, correas de transmisión y elementos de protección personal. Soluciones a medida para la industria, con servicio técnico express y stock permanente en Buenos Aires y todo el país.";
+  "Más de 30 años de experiencia en bandas transportadoras, bandas modulares, de poliuretano, correas de transmisión y elementos de protección personal. Soluciones a medida para la industria, con servicio técnico express y stock permanente en Buenos Aires y todo el país.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

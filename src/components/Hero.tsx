@@ -62,7 +62,7 @@ export default function Hero() {
         <div className="relative h-full mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-500/10 px-4 py-1.5 text-sm font-medium text-blue-200 mb-6">
             <span className="h-2 w-2 rounded-full bg-blue-400 animate-pulse" />
-            30 años de experiencia industrial
+            Más de 30 años de experiencia industrial
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.05]">
