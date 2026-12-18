@@ -8,12 +8,13 @@ import Link from "next/link";
 const productLinks = [
   { href: "/productos/bandas-transportadoras", label: "Bandas Transportadoras y de Proceso" },
   { href: "/productos/bandas-modulares",       label: "Bandas Plásticas Modulares" },
-  { href: "/productos/bandas-poliuretano",     label: "Bandas de Poliuretano" },
-  { href: "/productos/correas-planas",         label: "Correas de Transmisión Planas" },
-  { href: "/productos/grampas",                label: "Sistemas de Sujeción y Fijación" },
-  { href: "/productos/correas-posicionamiento",label: "Correas Dentadas / Sincrónicas" },
-  { href: "/productos/correas-transmision",    label: "Correas Trapezoidales en V" },
-  { href: "/productos/accesorios",             label: "Accesorios y Repuestos" },
+  { href: "/productos/bandas-poliuretano",     label: "Bandas de Poliuretano de Tracción Positiva" },
+  { href: "/productos/correas-planas",         label: "Correas Planas de Transmisión" },
+  { href: "/productos/correas-transmision",    label: "Correas de Transmisión de Potencia" },
+  { href: "/productos/correas-termosoldables", label: "Correas y Cordones Termosoldables" },
+  { href: "/productos/correas-posicionamiento",label: "Correas de Transporte de Posicionamiento Lineal" },
+  { href: "/productos/grampas",                label: "Sistemas de Grampas" },
+  { href: "/productos/proteccion-personal",    label: "Elementos de Protección Personal" },
 ];
 
 const navLinks = [

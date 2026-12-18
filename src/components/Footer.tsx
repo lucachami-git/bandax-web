@@ -4,8 +4,11 @@ const navProducts = [
   "Bandas Transportadoras",
   "Bandas Modulares",
   "Bandas de Poliuretano",
+  "Correas Planas",
   "Correas de Transmisión",
-  "Accesorios",
+  "Correas Termosoldables",
+  "Posicionamiento Lineal",
+  "Sistemas de Grampas",
 ];
 
 const navCompany = [
