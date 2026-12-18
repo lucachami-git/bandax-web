@@ -9,6 +9,7 @@ const brands = [
   { name: "Nitta",           src: "/images/marcas/nitta.png",      width: 80,  height: 42, href: "/productos/correas-planas" },
   { name: "Bando",           src: "/images/marcas/bando.jpg",      width: 68,  height: 36, href: "/productos/correas-transmision" },
   { name: "Flexco",          src: "/images/marcas/flexco.png",     width: 118, height: 27, href: "/productos/grampas" },
+  { name: "Ansell",          src: "/images/marcas/ansell.png",     width: 100, height: 31, href: "/productos/proteccion-personal" },
 ];
 
 export default function Brands() {
