@@ -13,7 +13,7 @@ const products: Product[] = [
   {
     name: "Bandas Transportadoras y de Proceso",
     description:
-      "Para industria alimenticia, logística y manufactura. Alta resistencia, fácil higienización y larga vida útil.",
+      "Con revestimientos de PVC, PU, poliolefina y silicona, listas para entrega inmediata en todo el país.",
     color: "blue",
     image: "/images/productos/transportadoras-header.jpg",
     slug: "bandas-transportadoras",
@@ -27,52 +27,52 @@ const products: Product[] = [
     slug: "bandas-modulares",
   },
   {
-    name: "Bandas de Poliuretano",
+    name: "Bandas de Poliuretano de Tracción Positiva",
     description:
-      "Alta resistencia química y mecánica. Perfectas para entornos húmedos, aceites y temperaturas extremas.",
+      "Bandas de poliuretano PosiClean de última generación para el transporte y procesos de alimentos.",
     color: "violet",
     image: "/images/productos/poliuretano-header.jpg",
     slug: "bandas-poliuretano",
   },
   {
-    name: "Correas de Transmisión Planas",
+    name: "Correas Planas de Transmisión",
     description:
-      "Transmisión de potencia eficiente con mínima vibración. Disponibles en múltiples anchos y largos.",
+      "Correas planas NITTA de alto rendimiento para las industrias gráfica, del papel y textil.",
     color: "cyan",
     image: "/images/productos/correas-planas-header.jpg",
     slug: "correas-planas",
   },
   {
-    name: "Sistemas de Sujeción y Fijación",
+    name: "Correas de Transmisión de Potencia",
     description:
-      "Conectores, grapas y empalmes para bandas de todo tipo. Repuestos originales con entrega inmediata.",
-    color: "teal",
-    image: "/images/productos/grampas-header.jpg",
-    slug: "grampas",
-  },
-  {
-    name: "Correas Dentadas / Sincrónicas",
-    description:
-      "Transmisión sincrónica sin deslizamiento. Para aplicaciones que requieren posicionamiento exacto.",
-    color: "green",
-    image: "/images/productos/transmision-header.jpg",
-    slug: "correas-posicionamiento",
-  },
-  {
-    name: "Correas Trapezoidales en V",
-    description:
-      "La solución clásica para transmisión de potencia. Disponibles en todos los perfiles estándar.",
+      "Correas de transmisión de potencia Bando para todo tipo de industrias y aplicaciones.",
     color: "yellow",
     image: "/images/productos/transmision-03.jpg",
     slug: "correas-transmision",
   },
   {
-    name: "Accesorios y Repuestos",
+    name: "Correas y Cordones Termosoldables",
     description:
-      "Poleas, tensores, rodamientos y accesorios para el mantenimiento completo de su línea de producción.",
+      "Correas y cordones termosoldables MAFDEL: unión rápida in situ y reparación inmediata.",
     color: "orange",
-    image: "/images/productos/transmision-02.jpg",
-    slug: "accesorios",
+    image: "/images/productos/termosoldables-header.png",
+    slug: "correas-termosoldables",
+  },
+  {
+    name: "Correas de Transporte de Posicionamiento Lineal",
+    description:
+      "Correas dentadas GATES TPU para transmisión de potencia, transporte sincronizado y posicionamiento lineal.",
+    color: "green",
+    image: "/images/productos/transmision-header.jpg",
+    slug: "correas-posicionamiento",
+  },
+  {
+    name: "Sistemas de Grampas",
+    description:
+      "Grampas plásticas y metálicas, inoxidables y galvanizadas: alternativa mecánica al empalme en caliente.",
+    color: "teal",
+    image: "/images/productos/grampas-header.jpg",
+    slug: "grampas",
   },
   {
     name: "Elementos de Protección Personal",

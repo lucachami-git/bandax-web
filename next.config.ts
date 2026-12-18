@@ -18,7 +18,7 @@ const nextConfig: NextConfig = {
       { source: "/nuevo/bandas-de-poliuretano-de-traccion-positiva", destination: "/productos/bandas-poliuretano", permanent: true },
       { source: "/nuevo/correas-planas-de-transmision", destination: "/productos/correas-planas", permanent: true },
       { source: "/nuevo/correasdetransmisiondepotencia", destination: "/productos/correas-transmision", permanent: true },
-      { source: "/nuevo/correastrapezoidales", destination: "/productos/correas-transmision", permanent: true },
+      { source: "/nuevo/correastrapezoidales", destination: "/productos/correas-termosoldables", permanent: true },
       { source: "/nuevo/bandas-de-transporte-posisionamiento-lineal", destination: "/productos/correas-posicionamiento", permanent: true },
       { source: "/nuevo/sistema-de-grampas", destination: "/productos/grampas", permanent: true },
     ];

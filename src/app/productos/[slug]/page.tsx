@@ -248,8 +248,8 @@ export default async function ProductoPage({ params }: Props) {
                   Videos
                 </h2>
                 <div className="grid sm:grid-cols-2 gap-6">
-                  {validVideos.map((video) => (
-                    <div key={video.youtubeId} className="flex flex-col gap-3">
+                  {validVideos.map((video, i) => (
+                    <div key={`${video.youtubeId}-${i}`} className="flex flex-col gap-3">
                       <div className="rounded-2xl overflow-hidden bg-slate-100" style={{ aspectRatio: "16/9" }}>
                         <iframe
                           src={`https://www.youtube.com/embed/${video.youtubeId}`}
