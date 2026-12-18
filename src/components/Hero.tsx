@@ -66,9 +66,9 @@ export default function Hero() {
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.05]">
-            Soluciones{" "}
+            Bandas y correas{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">
-              para industrias
+              para la industria
             </span>
           </h1>
 

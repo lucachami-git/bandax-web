@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { getProducto, productos, WHATSAPP_NUMBER } from "@/data/productos";
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
 import { FileDown, ArrowLeft, Phone, Mail, Sparkles, ExternalLink } from "lucide-react";
@@ -17,9 +18,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const product = getProducto(slug);
   if (!product) return {};
+  const url = `${SITE_URL}/productos/${product.slug}`;
+  const image = `${SITE_URL}${product.heroImage}`;
   return {
-    title: `${product.name} | Bandax Argentina`,
+    // El layout agrega " | Bandax Argentina" vía template
+    title: product.name,
     description: product.shortDescription,
+    alternates: { canonical: `/productos/${product.slug}` },
+    openGraph: {
+      title: `${product.name} | ${SITE_NAME}`,
+      description: product.shortDescription,
+      url,
+      siteName: SITE_NAME,
+      locale: "es_AR",
+      type: "website",
+      images: [{ url: image, alt: product.name }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${product.name} | ${SITE_NAME}`,
+      description: product.shortDescription,
+      images: [image],
+    },
   };
 }
 
@@ -32,8 +52,43 @@ export default async function ProductoPage({ params }: Props) {
   const validVideos = product.videos.filter((v) => v.youtubeId);
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=Hola%2C%20quisiera%20consultar%20sobre%20${encodeURIComponent(product.name)}`;
 
+  const productUrl = `${SITE_URL}/productos/${product.slug}`;
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.shortDescription,
+    image: `${SITE_URL}${product.heroImage}`,
+    url: productUrl,
+    category: "Bandas y correas industriales",
+    ...(product.brand ? { brand: { "@type": "Brand", name: product.brand } } : {}),
+    offers: {
+      "@type": "AggregateOffer",
+      availability: "https://schema.org/InStock",
+      priceCurrency: "ARS",
+      seller: { "@type": "Organization", name: SITE_NAME, "@id": `${SITE_URL}/#organization` },
+    },
+  };
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Inicio", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Productos", item: `${SITE_URL}/#productos` },
+      { "@type": "ListItem", position: 3, name: product.name, item: productUrl },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* Hero: foto grande debajo de la barra fija */}
       <section className="bg-white pt-20">
         <div className="relative overflow-hidden bg-slate-900" style={{ minHeight: "52vh" }}>
