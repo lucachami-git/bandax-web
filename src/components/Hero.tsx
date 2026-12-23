@@ -36,8 +36,9 @@ export default function Hero() {
   }, [index]);
 
   return (
-    <section id="inicio" className="bg-white pt-20">
-      {/* Banner ancho y bajo, imagen de punta a punta */}
+    <section id="inicio" className="bg-white">
+      {/* Banner a pantalla: la foto llega hasta arriba y las burbujas del
+          header flotan por encima (sin franja blanca al inicio). */}
       <div className="relative w-full overflow-hidden bg-slate-900 h-[440px] sm:h-[520px] lg:h-[600px]">
         {slides.map((src, i) => (
           <Image
