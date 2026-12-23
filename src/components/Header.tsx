@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Menu, X, Phone, ChevronDown } from "lucide-react";
 import Link from "next/link";
 
@@ -19,7 +19,7 @@ const productLinks = [
 const navLinks = [
   { href: "/#ventajas",  label: "Ventajas" },
   { href: "/#nosotros",  label: "Nosotros" },
-  { href: "/#faq",       label: "Preguntas frecuentes" },
+  { href: "/#faq",       label: "Preguntas" },
   { href: "/#contacto",  label: "Contacto" },
 ];
 
@@ -42,39 +42,31 @@ function InstagramIcon() {
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handler, { passive: true });
-    return () => window.removeEventListener("scroll", handler);
-  }, []);
 
   const closeMenu = () => { setOpen(false); setProductsOpen(false); };
 
+  // Burbuja flotante base: cada item de navegación es su propia pastilla,
+  // con fondo propio para que se lea tanto sobre la foto como sobre el blanco.
+  const pill =
+    "rounded-full bg-white/90 backdrop-blur-md shadow-lg shadow-slate-900/10 ring-1 ring-black/5 text-slate-700 hover:bg-white hover:text-slate-900 transition-colors";
+
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200/80"
-          : "bg-transparent"
-      }`}
-    >
+    <header className="fixed inset-x-0 top-0 z-50">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-20 items-center gap-4">
 
-          {/* ── Desktop nav (centrada; el logo vive en el hero) ── */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2 mx-auto">
+          {/* ── Burbujas de navegación (desktop) ── */}
+          <nav className="hidden lg:flex items-center gap-2 xl:gap-3 mx-auto">
 
-            {/* Productos con dropdown */}
+            {/* Productos (burbuja con dropdown) */}
             <div className="group relative">
-              <button className="flex items-center gap-1 rounded-lg px-3 py-2 text-base font-bold text-slate-700 hover:text-slate-900 hover:bg-slate-100/70 transition-colors">
+              <button className={`${pill} flex items-center gap-1 px-5 py-2.5 text-base font-bold`}>
                 Productos
                 <ChevronDown size={15} className="transition-transform duration-200 group-hover:rotate-180" />
               </button>
 
               {/* Dropdown panel */}
-              <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 absolute top-full left-1/2 -translate-x-1/2 pt-2 w-72 z-50 transition-all duration-200">
+              <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 absolute top-full left-1/2 -translate-x-1/2 pt-3 w-72 z-50 transition-all duration-200">
                 <div className="rounded-2xl bg-white shadow-xl border border-slate-100 py-2 overflow-hidden">
                   {productLinks.map((p) => (
                     <Link
@@ -95,8 +87,8 @@ export default function Header() {
                 <a
                   key={l.href}
                   href={l.href}
-                  className={`rounded-lg px-3 py-2 text-slate-700 hover:text-slate-900 hover:bg-slate-100/70 transition-colors whitespace-nowrap ${
-                    emphasized ? "text-base font-bold" : "text-sm font-medium"
+                  className={`${pill} whitespace-nowrap ${
+                    emphasized ? "px-5 py-2.5 text-base font-bold" : "px-4 py-2 text-sm font-medium"
                   }`}
                 >
                   {l.label}
@@ -105,13 +97,13 @@ export default function Header() {
             })}
           </nav>
 
-          {/* ── Mobile toggle ── */}
+          {/* ── Mobile toggle (burbuja) ── */}
           <button
-            className="lg:hidden ml-auto p-2 text-slate-700"
+            className={`${pill} lg:hidden ml-auto p-2.5`}
             onClick={() => setOpen(!open)}
             aria-label="Menú"
           >
-            {open ? <X size={24} /> : <Menu size={24} />}
+            {open ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </div>
