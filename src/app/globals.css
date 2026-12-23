@@ -58,6 +58,26 @@ h1, h2, h3, h4, h5, h6 {
   animation: fade-in 0.8s ease both;
 }
 
+/* Latido lento tipo corazón (doble pulso + descanso) para el logo del hero */
+@keyframes bx-heartbeat {
+  0%, 55%, 100% { transform: scale(1); }
+  12%           { transform: scale(1.055); }
+  24%           { transform: scale(1); }
+  36%           { transform: scale(1.055); }
+}
+
+.animate-heartbeat {
+  animation: bx-heartbeat 2.8s ease-in-out infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-heartbeat {
+    animation: none;
+  }
+}
+
 /* Fondo con manchas de color — mismo efecto que el ERP Bandax */
 .bx-fondo {
   background-color: #f8fafc;

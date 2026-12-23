@@ -68,9 +68,9 @@ export default function Header() {
 
             {/* Productos con dropdown */}
             <div className="group relative">
-              <button className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100/70 transition-colors">
+              <button className="flex items-center gap-1 rounded-lg px-3 py-2 text-base font-bold text-slate-700 hover:text-slate-900 hover:bg-slate-100/70 transition-colors">
                 Productos
-                <ChevronDown size={14} className="transition-transform duration-200 group-hover:rotate-180" />
+                <ChevronDown size={15} className="transition-transform duration-200 group-hover:rotate-180" />
               </button>
 
               {/* Dropdown panel */}
@@ -89,15 +89,20 @@ export default function Header() {
               </div>
             </div>
 
-            {navLinks.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100/70 transition-colors whitespace-nowrap"
-              >
-                {l.label}
-              </a>
-            ))}
+            {navLinks.map((l) => {
+              const emphasized = l.href === "/#contacto";
+              return (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  className={`rounded-lg px-3 py-2 text-slate-700 hover:text-slate-900 hover:bg-slate-100/70 transition-colors whitespace-nowrap ${
+                    emphasized ? "text-base font-bold" : "text-sm font-medium"
+                  }`}
+                >
+                  {l.label}
+                </a>
+              );
+            })}
           </nav>
 
           {/* ── Mobile toggle ── */}
