@@ -54,33 +54,35 @@ export default function Hero() {
           />
         ))}
 
-        {/* Scrim oscuro para legibilidad del texto centrado */}
-        <div className="absolute inset-0 bg-slate-900/55 pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-slate-900/30 pointer-events-none" />
+        {/* Sin velo que cubra toda la foto: un degradado suave SOLO detrás del
+            texto central (se desvanece hacia los bordes, la foto queda nítida)
+            + una leve base abajo para las flechas y los puntitos. */}
+        <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_62%_60%_at_50%_48%,rgba(15,23,42,0.52)_0%,rgba(15,23,42,0.28)_42%,transparent_72%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-28 pointer-events-none bg-gradient-to-t from-slate-900/45 to-transparent" />
 
         {/* Texto centrado */}
         <div className="relative h-full mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-500/10 px-4 py-1.5 text-sm font-medium text-blue-200 mb-6">
-            <span className="h-2 w-2 rounded-full bg-blue-400 animate-pulse" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-orange-400/40 bg-orange-500/15 px-4 py-1.5 text-sm font-medium text-orange-100 mb-6 backdrop-blur-sm [text-shadow:0_1px_6px_rgba(0,0,0,0.5)]">
+            <span className="h-2 w-2 rounded-full bg-orange-400 animate-pulse" />
             Más de 30 años de experiencia industrial
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.05]">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.05] [text-shadow:0_2px_14px_rgba(0,0,0,0.7)]">
             Bandas y correas{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-300 [text-shadow:none]">
               para la industria
             </span>
           </h1>
 
-          <p className="mt-5 text-base sm:text-lg text-white/80 leading-relaxed max-w-xl">
+          <p className="mt-5 text-base sm:text-lg text-white/90 leading-relaxed max-w-xl [text-shadow:0_1px_10px_rgba(0,0,0,0.75)]">
             Bandas transportadoras, modulares, de poliuretano y correas de
             transmisión para la industria alimenticia, logística y manufactura.
           </p>
 
           <ul className="mt-6 hidden sm:flex flex-wrap justify-center gap-x-6 gap-y-2">
             {highlights.map((h) => (
-              <li key={h} className="flex items-center gap-2 text-white/85 text-sm">
-                <CheckCircle size={16} className="text-blue-400 shrink-0" />
+              <li key={h} className="flex items-center gap-2 text-white text-sm [text-shadow:0_1px_8px_rgba(0,0,0,0.75)]">
+                <CheckCircle size={16} className="text-orange-400 shrink-0 drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]" />
                 <span>{h}</span>
               </li>
             ))}
@@ -129,7 +131,7 @@ export default function Hero() {
               onClick={() => setIndex(i)}
               aria-label={`Ir a la imagen ${i + 1}`}
               className={`h-2 rounded-full transition-all ${
-                i === index ? "w-7 bg-blue-400" : "w-2 bg-white/50 hover:bg-white/80"
+                i === index ? "w-7 bg-orange-400" : "w-2 bg-white/50 hover:bg-white/80"
               }`}
             />
           ))}
