@@ -74,12 +74,7 @@ export default function Hero() {
             </span>
           </h1>
 
-          <p className="mt-5 text-base sm:text-lg text-white/90 leading-relaxed max-w-xl [text-shadow:0_1px_10px_rgba(0,0,0,0.75)]">
-            Bandas transportadoras, modulares, de poliuretano y correas de
-            transmisión para la industria alimenticia, logística y manufactura.
-          </p>
-
-          <ul className="mt-6 hidden sm:flex flex-wrap justify-center gap-x-6 gap-y-2">
+          <ul className="mt-7 hidden sm:flex flex-nowrap justify-center gap-x-6 whitespace-nowrap">
             {highlights.map((h) => (
               <li key={h} className="flex items-center gap-2 text-white text-sm [text-shadow:0_1px_8px_rgba(0,0,0,0.75)]">
                 <CheckCircle size={16} className="text-orange-400 shrink-0 drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]" />
