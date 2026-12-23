@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import { Menu, X, Phone, ChevronDown } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 
 const productLinks = [
@@ -62,22 +61,10 @@ export default function Header() {
       }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-20 items-center justify-between gap-4">
+        <div className="flex h-20 items-center gap-4">
 
-          {/* Logo — siempre linkea al inicio */}
-          <Link href="/" className="flex items-center shrink-0" onClick={closeMenu}>
-            <Image
-              src="/Bandax-Logo.png"
-              alt="Bandax Argentina"
-              width={170}
-              height={58}
-              className="h-12 lg:h-14 w-auto object-contain"
-              priority
-            />
-          </Link>
-
-          {/* ── Desktop nav ── */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+          {/* ── Desktop nav (centrada; el logo vive en el hero) ── */}
+          <nav className="hidden lg:flex items-center gap-1 xl:gap-2 mx-auto">
 
             {/* Productos con dropdown */}
             <div className="group relative">
@@ -113,38 +100,9 @@ export default function Header() {
             ))}
           </nav>
 
-          {/* ── Right: contacto + WhatsApp ── */}
-          <div className="hidden lg:flex items-center gap-3 shrink-0">
-            <a
-              href="tel:+541147175151"
-              className="hidden xl:flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 transition-colors"
-            >
-              <Phone size={13} />
-              011 4717-5151
-            </a>
-            <a
-              href="https://www.facebook.com/Bandax.SA"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Facebook"
-              className="hidden xl:block text-slate-400 hover:text-slate-600 transition-colors"
-            >
-              <FacebookIcon />
-            </a>
-            <a
-              href="https://www.instagram.com/bandax.sa/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-              className="hidden xl:block text-slate-400 hover:text-slate-600 transition-colors"
-            >
-              <InstagramIcon />
-            </a>
-          </div>
-
           {/* ── Mobile toggle ── */}
           <button
-            className="lg:hidden p-2 text-slate-700"
+            className="lg:hidden ml-auto p-2 text-slate-700"
             onClick={() => setOpen(!open)}
             aria-label="Menú"
           >

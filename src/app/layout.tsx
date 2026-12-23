@@ -4,6 +4,7 @@ import "./globals.css";
 import ServiceWorkerRegistration from "@/components/ServiceWorkerRegistration";
 import Analytics from "@/components/Analytics";
 import { SITE_URL, SITE_NAME, BUSINESS } from "@/lib/site";
+import { productos } from "@/data/productos";
 
 // Misma tipografía que www.bandax.com: Roboto (cuerpo) + Lato (títulos)
 const roboto = Roboto({
@@ -93,10 +94,11 @@ export const metadata: Metadata = {
   },
 };
 
-// Datos estructurados (Schema.org) para SEO local y resultados enriquecidos.
+// Datos estructurados (Schema.org) para SEO local, resultados enriquecidos
+// y comprensión por buscadores e IAs. Organization + LocalBusiness con
+// catálogo de productos, más la entidad WebSite.
 const businessJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": ["Organization", "LocalBusiness"],
   "@id": `${SITE_URL}/#organization`,
   name: SITE_NAME,
   legalName: BUSINESS.legalName,
@@ -104,6 +106,8 @@ const businessJsonLd = {
   logo: `${SITE_URL}/Bandax-Logo.png`,
   image: `${SITE_URL}/og-image.jpg`,
   description: DESCRIPTION,
+  slogan: "Bandas y correas para la industria",
+  foundingDate: "1993",
   email: BUSINESS.email,
   telephone: BUSINESS.phone,
   address: {
@@ -114,8 +118,43 @@ const businessJsonLd = {
     postalCode: BUSINESS.address.postalCode,
     addressCountry: BUSINESS.address.country,
   },
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: BUSINESS.phone,
+    email: BUSINESS.email,
+    contactType: "sales",
+    areaServed: BUSINESS.address.country,
+    availableLanguage: ["es"],
+  },
   areaServed: BUSINESS.areaServed,
   sameAs: BUSINESS.socials,
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Productos Bandax",
+    itemListElement: productos.map((p) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Product",
+        name: p.name,
+        url: `${SITE_URL}/productos/${p.slug}`,
+      },
+    })),
+  },
+};
+
+const websiteJsonLd = {
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  url: SITE_URL,
+  name: SITE_NAME,
+  description: DESCRIPTION,
+  inLanguage: "es-AR",
+  publisher: { "@id": `${SITE_URL}/#organization` },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [businessJsonLd, websiteJsonLd],
 };
 
 export const viewport: Viewport = {
@@ -135,7 +174,7 @@ export default function RootLayout({
       <body className="bx-fondo min-h-full flex flex-col">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <ServiceWorkerRegistration />
         <Analytics />

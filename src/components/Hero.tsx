@@ -67,11 +67,18 @@ export default function Hero() {
             Más de 30 años de experiencia industrial
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.05] [text-shadow:0_2px_14px_rgba(0,0,0,0.7)]">
+          {/* Logo centrado (wordmark Bandax) */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/bandax-wordmark.svg"
+            alt="Bandax"
+            className="w-[280px] sm:w-[360px] lg:w-[430px] h-auto drop-shadow-[0_4px_22px_rgba(0,0,0,0.5)]"
+          />
+
+          {/* Tagline en una sola línea, debajo del logo */}
+          <h1 className="mt-5 whitespace-nowrap text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.75)]">
             Bandas y correas{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-300 [text-shadow:none]">
-              para la industria
-            </span>
+            <span className="text-orange-400">para la industria</span>
           </h1>
 
           <ul className="mt-7 hidden sm:flex flex-nowrap justify-center gap-x-6 whitespace-nowrap">
