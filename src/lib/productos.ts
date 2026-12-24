@@ -395,15 +395,20 @@ export function getCategoria(slug: string): Categoria | undefined {
   return CATEGORIAS.find((c) => c.slug === slug);
 }
 
+// Marca de dos colores: todas las categorías usan el mismo acento azul marino / celeste.
+// (Antes cada categoría tenía un color distinto; ahora el sitio va con la paleta nueva.)
+const ACENTO = {
+  bg:    "bg-blue-500/10",
+  text:  "text-blue-300",
+  ring:  "ring-blue-500/20",
+  tag:   "bg-blue-500/10 text-blue-200",
+  badge: "bg-blue-500/20 text-blue-200",
+  glow:  "shadow-blue-500/20",
+};
+
 export const COLOR_MAP: Record<string, {
   bg: string; text: string; ring: string; tag: string; badge: string; glow: string;
 }> = {
-  blue:   { bg: "bg-blue-500/10",   text: "text-blue-400",   ring: "ring-blue-500/20",   tag: "bg-blue-500/10 text-blue-300",   badge: "bg-blue-500/20 text-blue-300",   glow: "shadow-blue-500/20" },
-  indigo: { bg: "bg-indigo-500/10", text: "text-indigo-400", ring: "ring-indigo-500/20", tag: "bg-indigo-500/10 text-indigo-300", badge: "bg-indigo-500/20 text-indigo-300", glow: "shadow-indigo-500/20" },
-  violet: { bg: "bg-violet-500/10", text: "text-violet-400", ring: "ring-violet-500/20", tag: "bg-violet-500/10 text-violet-300", badge: "bg-violet-500/20 text-violet-300", glow: "shadow-violet-500/20" },
-  cyan:   { bg: "bg-cyan-500/10",   text: "text-cyan-400",   ring: "ring-cyan-500/20",   tag: "bg-cyan-500/10 text-cyan-300",   badge: "bg-cyan-500/20 text-cyan-300",   glow: "shadow-cyan-500/20" },
-  teal:   { bg: "bg-teal-500/10",   text: "text-teal-400",   ring: "ring-teal-500/20",   tag: "bg-teal-500/10 text-teal-300",   badge: "bg-teal-500/20 text-teal-300",   glow: "shadow-teal-500/20" },
-  green:  { bg: "bg-green-500/10",  text: "text-green-400",  ring: "ring-green-500/20",  tag: "bg-green-500/10 text-green-300",  badge: "bg-green-500/20 text-green-300",  glow: "shadow-green-500/20" },
-  yellow: { bg: "bg-yellow-500/10", text: "text-yellow-400", ring: "ring-yellow-500/20", tag: "bg-yellow-500/10 text-yellow-300", badge: "bg-yellow-500/20 text-yellow-300", glow: "shadow-yellow-500/20" },
-  orange: { bg: "bg-orange-500/10", text: "text-orange-400", ring: "ring-orange-500/20", tag: "bg-orange-500/10 text-orange-300", badge: "bg-orange-500/20 text-orange-300", glow: "shadow-orange-500/20" },
+  blue: ACENTO, indigo: ACENTO, violet: ACENTO, cyan: ACENTO,
+  teal: ACENTO, green: ACENTO, yellow: ACENTO, orange: ACENTO,
 };

@@ -78,22 +78,22 @@ export default function Header() {
             </a>
             <span className="h-4 w-px bg-white/15" />
             <a href={TEL_HREF} className="flex items-center gap-1.5 hover:text-white transition-colors">
-              <Phone size={14} className="text-sky-300" />
+              <Phone size={14} className="text-blue-300" />
               <span>{TEL}</span>
             </a>
             <span className="h-4 w-px bg-white/15" />
             <a href={`mailto:${EMAIL}`} className="flex items-center gap-1.5 hover:text-white transition-colors">
-              <Mail size={14} className="text-sky-300" />
+              <Mail size={14} className="text-blue-300" />
               <span>{EMAIL}</span>
             </a>
             <span className="h-4 w-px bg-white/15" />
             <a href={MAPS} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-white transition-colors">
-              <MapPin size={14} className="text-orange-300" />
+              <MapPin size={14} className="text-blue-300" />
               <span>{DIRECCION}</span>
             </a>
             <span className="h-4 w-px bg-white/15" />
             <span className="flex items-center gap-1.5 text-white/70">
-              <Clock size={14} className="text-slate-300" />
+              <Clock size={14} className="text-blue-300" />
               <span>{HORARIO}</span>
             </span>
           </div>
@@ -216,15 +216,15 @@ export default function Header() {
               {WHATSAPP_NUM}
             </a>
             <a href={TEL_HREF} className="flex items-center gap-2.5 text-slate-600 hover:text-slate-900 transition-colors">
-              <Phone size={16} className="text-sky-500 shrink-0" />
+              <Phone size={16} className="text-blue-600 shrink-0" />
               {TEL}
             </a>
             <a href={`mailto:${EMAIL}`} className="flex items-center gap-2.5 text-slate-600 hover:text-slate-900 transition-colors">
-              <Mail size={16} className="text-sky-500 shrink-0" />
+              <Mail size={16} className="text-blue-600 shrink-0" />
               {EMAIL}
             </a>
             <a href={MAPS} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-slate-600 hover:text-slate-900 transition-colors">
-              <MapPin size={16} className="text-orange-500 shrink-0" />
+              <MapPin size={16} className="text-blue-600 shrink-0" />
               {DIRECCION}
             </a>
             <span className="flex items-center gap-2.5 text-slate-500">

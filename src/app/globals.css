@@ -6,6 +6,33 @@
   --font-sans: var(--font-roboto);
 }
 
+/* Paleta de marca: dos colores (azul marino + celeste).
+   Se remapean las escalas `blue` y `orange` de Tailwind para que todo el sitio
+   use estos dos colores sin tener que tocar cada clase. `blue` = azul marino,
+   `orange` = celeste. */
+@theme {
+  --color-blue-50:  #eef4fa;
+  --color-blue-100: #d6e6f3;
+  --color-blue-200: #afcfea;
+  --color-blue-300: #82b4dd;
+  --color-blue-400: #5593c6;
+  --color-blue-500: #336e9f;
+  --color-blue-600: #1c4a74;
+  --color-blue-700: #143a5d;
+  --color-blue-800: #0f2e49;
+  --color-blue-900: #0a2545;
+  --color-blue-950: #071a33;
+
+  --color-orange-50:  #eef6fc;
+  --color-orange-100: #e6f2fb;
+  --color-orange-200: #cde7f8;
+  --color-orange-300: #a6d3f0;
+  --color-orange-400: #7ebbe4;
+  --color-orange-500: #4f97ce;
+  --color-orange-600: #2e72a8;
+  --color-orange-700: #245d8a;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #1e293b;

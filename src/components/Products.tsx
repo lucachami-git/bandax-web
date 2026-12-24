@@ -84,16 +84,17 @@ const products: Product[] = [
   },
 ];
 
+// Paleta de dos colores: todas las tarjetas usan el mismo anillo celeste.
 const ringMap: Record<string, string> = {
   blue:   "ring-blue-100",
-  indigo: "ring-indigo-100",
-  violet: "ring-violet-100",
-  cyan:   "ring-cyan-100",
-  teal:   "ring-teal-100",
-  green:  "ring-green-100",
-  yellow: "ring-yellow-100",
-  orange: "ring-orange-100",
-  red:    "ring-red-100",
+  indigo: "ring-blue-100",
+  violet: "ring-blue-100",
+  cyan:   "ring-blue-100",
+  teal:   "ring-blue-100",
+  green:  "ring-blue-100",
+  yellow: "ring-blue-100",
+  orange: "ring-blue-100",
+  red:    "ring-blue-100",
 };
 
 const WHATSAPP = "https://wa.me/5491159041115?text=Hola%2C%20quisiera%20consultar%20sobre%20sus%20productos.";

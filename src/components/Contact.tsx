@@ -135,11 +135,11 @@ export default function Contact() {
               </a>
 
               <a href={TEL_LINEA_HREF} className="flex items-center gap-4 group">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-500/10 group-hover:bg-indigo-500/20 transition-colors">
-                  <PhoneCall size={20} className="text-indigo-500" />
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10 group-hover:bg-blue-500/20 transition-colors">
+                  <PhoneCall size={20} className="text-blue-500" />
                 </div>
                 <div>
-                  <p className="font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                  <p className="font-semibold text-slate-900 group-hover:text-blue-600 transition-colors">
                     Teléfono
                   </p>
                   <p className="text-sm text-slate-600 select-all">{TEL_LINEA}</p>
