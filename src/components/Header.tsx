@@ -1,8 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { Menu, X, Phone, ChevronDown } from "lucide-react";
+import { Menu, X, Phone, Mail, MapPin, Clock, ChevronDown } from "lucide-react";
 import Link from "next/link";
+
+// ── Datos reales (mismos que Contacto / Footer) ──
+const WHATSAPP =
+  "https://wa.me/5491159041115?text=Hola%2C%20quisiera%20consultar%20sobre%20sus%20productos.";
+const WHATSAPP_NUM = "+54 9 11 5904-1115";
+const TEL = "011 4717-5151";
+const TEL_HREF = "tel:+541147175151";
+const EMAIL = "bandax@bandax.com";
+const DIRECCION = "Edison 2439, Martínez, Buenos Aires";
+const MAPS =
+  "https://www.google.com/maps/search/?api=1&query=Edison+2439,+Martinez,+Buenos+Aires,+Argentina";
+const HORARIO = "Lunes a Viernes de 8.30 a 17.30 hs";
 
 const productLinks = [
   { href: "/productos/bandas-transportadoras", label: "Bandas Transportadoras y de Proceso" },
@@ -22,6 +34,14 @@ const navLinks = [
   { href: "/#faq",       label: "Preguntas" },
   { href: "/#contacto",  label: "Contacto" },
 ];
+
+function WhatsAppIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.885-9.886 9.885M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.334.101 11.892c0 2.096.549 4.142 1.595 5.945L0 24l6.335-1.652a12.062 12.062 0 005.71 1.447h.006c6.585 0 11.946-5.335 11.949-11.893a11.82 11.82 0 00-3.48-8.413z" />
+    </svg>
+  );
+}
 
 function FacebookIcon() {
   return (
@@ -45,76 +65,108 @@ export default function Header() {
 
   const closeMenu = () => { setOpen(false); setProductsOpen(false); };
 
-  // Burbuja flotante base: cada item de navegación es su propia pastilla,
-  // con fondo propio para que se lea tanto sobre la foto como sobre el blanco.
-  const pill =
-    "rounded-full bg-white/90 backdrop-blur-md shadow-lg shadow-slate-900/10 ring-1 ring-black/5 text-slate-700 hover:bg-white hover:text-slate-900 transition-colors";
-
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-20 items-center gap-4">
 
-          {/* ── Burbujas de navegación (desktop) ── */}
-          <nav className="hidden lg:flex items-center gap-2 xl:gap-3 mx-auto">
-
-            {/* Productos (burbuja con dropdown) */}
-            <div className="group relative">
-              <button className={`${pill} flex items-center gap-1 px-5 py-2.5 text-base font-extrabold`}>
-                Productos
-                <ChevronDown size={15} className="transition-transform duration-200 group-hover:rotate-180" />
-              </button>
-
-              {/* Dropdown panel */}
-              <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 absolute top-full left-1/2 -translate-x-1/2 pt-3 w-72 z-50 transition-all duration-200">
-                <div className="rounded-2xl bg-white shadow-xl border border-slate-100 py-2 overflow-hidden">
-                  {productLinks.map((p) => (
-                    <Link
-                      key={p.href}
-                      href={p.href}
-                      className="block px-5 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors"
-                    >
-                      {p.label}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {navLinks.map((l) => {
-              const emphasized = l.href === "/#contacto";
-              return (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  className={`${pill} whitespace-nowrap ${
-                    emphasized ? "px-5 py-2.5 text-base font-extrabold" : "px-4 py-2 text-sm font-medium"
-                  }`}
-                >
-                  {l.label}
-                </a>
-              );
-            })}
-          </nav>
-
-          {/* ── Mobile toggle (burbuja) ── */}
-          <button
-            className={`${pill} lg:hidden ml-auto p-2.5`}
-            onClick={() => setOpen(!open)}
-            aria-label="Menú"
-          >
-            {open ? <X size={22} /> : <Menu size={22} />}
-          </button>
+      {/* ── Barra superior: solo la info real, grafito con glass vibe ── */}
+      <div className="hidden lg:block bg-[#2b2f36]/80 backdrop-blur-xl border-b border-white/10 text-white/90">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex h-10 items-center justify-center gap-5 text-[13px]">
+            <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-white transition-colors">
+              <WhatsAppIcon className="h-3.5 w-3.5 text-green-400" />
+              <span>{WHATSAPP_NUM}</span>
+            </a>
+            <span className="h-4 w-px bg-white/15" />
+            <a href={TEL_HREF} className="flex items-center gap-1.5 hover:text-white transition-colors">
+              <Phone size={14} className="text-sky-300" />
+              <span>{TEL}</span>
+            </a>
+            <span className="h-4 w-px bg-white/15" />
+            <a href={`mailto:${EMAIL}`} className="flex items-center gap-1.5 hover:text-white transition-colors">
+              <Mail size={14} className="text-sky-300" />
+              <span>{EMAIL}</span>
+            </a>
+            <span className="h-4 w-px bg-white/15" />
+            <a href={MAPS} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-white transition-colors">
+              <MapPin size={14} className="text-orange-300" />
+              <span>{DIRECCION}</span>
+            </a>
+            <span className="h-4 w-px bg-white/15" />
+            <span className="flex items-center gap-1.5 text-white/70">
+              <Clock size={14} className="text-slate-300" />
+              <span>{HORARIO}</span>
+            </span>
+          </div>
         </div>
       </div>
 
-      {/* ── Mobile menu ── */}
+      {/* ── Barra de navegación: blanca con glass vibe ── */}
+      <div className="bg-white/80 backdrop-blur-xl border-b border-black/5 shadow-sm">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex h-14 items-center">
+
+            {/* Nav desktop (barra, no burbujas) */}
+            <nav className="hidden lg:flex items-center gap-8 mx-auto">
+
+              {/* Productos con dropdown */}
+              <div className="group relative h-14 flex items-center">
+                <button className="flex items-center gap-1 text-base font-extrabold text-slate-800 hover:text-blue-700 transition-colors">
+                  Productos
+                  <ChevronDown size={15} className="transition-transform duration-200 group-hover:rotate-180" />
+                </button>
+
+                <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 absolute top-full left-1/2 -translate-x-1/2 pt-2 w-72 z-50 transition-all duration-200">
+                  <div className="rounded-2xl bg-white/95 backdrop-blur-xl shadow-xl border border-slate-100 py-2 overflow-hidden">
+                    {productLinks.map((p) => (
+                      <Link
+                        key={p.href}
+                        href={p.href}
+                        className="block px-5 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors"
+                      >
+                        {p.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {navLinks.map((l) => {
+                const emphasized = l.href === "/#contacto";
+                return (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    className={`whitespace-nowrap transition-colors hover:text-blue-700 ${
+                      emphasized
+                        ? "text-base font-extrabold text-slate-800"
+                        : "text-sm font-medium text-slate-600"
+                    }`}
+                  >
+                    {l.label}
+                  </a>
+                );
+              })}
+            </nav>
+
+            {/* Toggle mobile */}
+            <button
+              className="lg:hidden ml-auto rounded-lg p-2 text-slate-700 hover:bg-slate-100 transition-colors"
+              onClick={() => setOpen(!open)}
+              aria-label="Menú"
+            >
+              {open ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* ── Menú mobile ── */}
       {open && (
-        <div className="lg:hidden bg-white border-t border-slate-100 px-4 pb-6 pt-3 shadow-lg">
+        <div className="lg:hidden bg-white/95 backdrop-blur-xl border-t border-slate-100 px-4 pb-6 pt-3 shadow-lg">
 
           {/* Productos accordion */}
           <button
-            className="w-full flex items-center justify-between rounded-lg px-4 py-3 text-base font-medium text-slate-700 hover:bg-slate-50 transition-colors"
+            className="w-full flex items-center justify-between rounded-lg px-4 py-3 text-base font-extrabold text-slate-800 hover:bg-slate-50 transition-colors"
             onClick={() => setProductsOpen(!productsOpen)}
           >
             Productos
@@ -138,32 +190,55 @@ export default function Header() {
             </div>
           )}
 
-          {/* Other nav */}
+          {/* Resto del nav */}
           <nav className="flex flex-col">
-            {navLinks.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                onClick={closeMenu}
-                className="rounded-lg px-4 py-3 text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition-colors"
-              >
-                {l.label}
-              </a>
-            ))}
+            {navLinks.map((l) => {
+              const emphasized = l.href === "/#contacto";
+              return (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  onClick={closeMenu}
+                  className={`rounded-lg px-4 py-3 text-base transition-colors hover:bg-slate-50 hover:text-blue-700 ${
+                    emphasized ? "font-extrabold text-slate-800" : "font-medium text-slate-700"
+                  }`}
+                >
+                  {l.label}
+                </a>
+              );
+            })}
           </nav>
 
-          {/* Contact row */}
-          <div className="mt-3 flex items-center gap-4 px-4">
-            <a href="tel:+541147175151" className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-900 transition-colors">
-              <Phone size={13} />
-              011 4717-5151
+          {/* Info de contacto (la misma barra superior, apilada) */}
+          <div className="mt-4 border-t border-slate-100 pt-4 flex flex-col gap-3 px-4 text-sm">
+            <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-slate-600 hover:text-slate-900 transition-colors">
+              <WhatsAppIcon className="h-4 w-4 text-green-500 shrink-0" />
+              {WHATSAPP_NUM}
             </a>
-            <a href="https://www.facebook.com/Bandax.SA" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="text-slate-400 hover:text-slate-600 transition-colors">
-              <FacebookIcon />
+            <a href={TEL_HREF} className="flex items-center gap-2.5 text-slate-600 hover:text-slate-900 transition-colors">
+              <Phone size={16} className="text-sky-500 shrink-0" />
+              {TEL}
             </a>
-            <a href="https://www.instagram.com/bandax.sa/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="text-slate-400 hover:text-slate-600 transition-colors">
-              <InstagramIcon />
+            <a href={`mailto:${EMAIL}`} className="flex items-center gap-2.5 text-slate-600 hover:text-slate-900 transition-colors">
+              <Mail size={16} className="text-sky-500 shrink-0" />
+              {EMAIL}
             </a>
+            <a href={MAPS} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-slate-600 hover:text-slate-900 transition-colors">
+              <MapPin size={16} className="text-orange-500 shrink-0" />
+              {DIRECCION}
+            </a>
+            <span className="flex items-center gap-2.5 text-slate-500">
+              <Clock size={16} className="text-slate-400 shrink-0" />
+              {HORARIO}
+            </span>
+            <div className="flex items-center gap-4 pt-1">
+              <a href="https://www.facebook.com/Bandax.SA" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="text-slate-400 hover:text-slate-600 transition-colors">
+                <FacebookIcon />
+              </a>
+              <a href="https://www.instagram.com/bandax.sa/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="text-slate-400 hover:text-slate-600 transition-colors">
+                <InstagramIcon />
+              </a>
+            </div>
           </div>
         </div>
       )}

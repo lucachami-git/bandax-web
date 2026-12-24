@@ -36,7 +36,7 @@ export default function Hero() {
   }, [index]);
 
   return (
-    <section id="inicio" className="bg-white pt-20">
+    <section id="inicio" className="bg-white pt-14 lg:pt-24">
       {/* Banner ancho y bajo, imagen de punta a punta */}
       <div className="relative w-full overflow-hidden bg-slate-900 h-[440px] sm:h-[520px] lg:h-[600px]">
         {slides.map((src, i) => (
