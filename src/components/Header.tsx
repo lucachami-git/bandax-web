@@ -110,7 +110,7 @@ export default function Header() {
 
               {/* Productos con dropdown */}
               <div className="group relative h-14 flex items-center">
-                <button className="flex items-center gap-1 text-base font-extrabold text-slate-800 hover:text-blue-700 transition-colors">
+                <button className="flex items-center gap-1 text-lg font-extrabold text-slate-800 hover:text-blue-700 transition-colors">
                   Productos
                   <ChevronDown size={15} className="transition-transform duration-200 group-hover:rotate-180" />
                 </button>
@@ -138,8 +138,8 @@ export default function Header() {
                     href={l.href}
                     className={`whitespace-nowrap transition-colors hover:text-blue-700 ${
                       emphasized
-                        ? "text-base font-extrabold text-slate-800"
-                        : "text-sm font-medium text-slate-600"
+                        ? "text-lg font-extrabold text-slate-800"
+                        : "text-base font-medium text-slate-600"
                     }`}
                   >
                     {l.label}
