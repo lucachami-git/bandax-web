@@ -70,9 +70,9 @@ export default function Hero() {
           {/* Logo centrado (wordmark Bandax) */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/bandax-wordmark.svg"
+            src="/bandax-wordmark-92.svg"
             alt="Bandax"
-            className="w-[280px] sm:w-[360px] lg:w-[430px] h-auto [filter:brightness(0)_invert(1)_drop-shadow(0_3px_16px_rgba(0,0,0,0.55))]"
+            className="w-[280px] sm:w-[360px] lg:w-[430px] h-auto [filter:drop-shadow(0_3px_16px_rgba(0,0,0,0.55))]"
           />
 
           {/* Tagline en una sola línea, debajo del logo */}
