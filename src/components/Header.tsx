@@ -60,7 +60,7 @@ export default function Header() {
 
             {/* Productos (burbuja con dropdown) */}
             <div className="group relative">
-              <button className={`${pill} flex items-center gap-1 px-5 py-2.5 text-base font-bold`}>
+              <button className={`${pill} flex items-center gap-1 px-5 py-2.5 text-base font-extrabold`}>
                 Productos
                 <ChevronDown size={15} className="transition-transform duration-200 group-hover:rotate-180" />
               </button>
@@ -88,7 +88,7 @@ export default function Header() {
                   key={l.href}
                   href={l.href}
                   className={`${pill} whitespace-nowrap ${
-                    emphasized ? "px-5 py-2.5 text-base font-bold" : "px-4 py-2 text-sm font-medium"
+                    emphasized ? "px-5 py-2.5 text-base font-extrabold" : "px-4 py-2 text-sm font-medium"
                   }`}
                 >
                   {l.label}

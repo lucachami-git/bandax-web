@@ -76,9 +76,8 @@ export default function Hero() {
           />
 
           {/* Tagline en una sola línea, debajo del logo */}
-          <h1 className="mt-5 whitespace-nowrap text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.75)]">
-            Bandas y correas{" "}
-            <span className="text-orange-400">para la industria</span>
+          <h1 className="mt-5 whitespace-nowrap text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-orange-400 [text-shadow:0_2px_12px_rgba(0,0,0,0.75)]">
+            Bandas y correas para la industria
           </h1>
 
           <ul className="mt-7 hidden sm:flex flex-nowrap justify-center gap-x-6 whitespace-nowrap">
