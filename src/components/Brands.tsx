@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Lang } from "@/i18n";
 
 const brands = [
   { name: "Yongli Belting",  src: "/images/marcas/yongli-new.png", width: 130, height: 34, href: "/productos/bandas-transportadoras" },
@@ -12,19 +13,25 @@ const brands = [
   { name: "Ansell",          src: "/images/marcas/ansell.png",     width: 100, height: 31, href: "/productos/proteccion-personal" },
 ];
 
-export default function Brands() {
+const copy = {
+  es: { heading: "Marcas líderes que representamos", logo: (n: string) => `Logo ${n}` },
+  en: { heading: "Leading brands we represent", logo: (n: string) => `${n} logo` },
+} as const;
+
+export default function Brands({ lang = "es" }: { lang?: Lang }) {
+  const t = copy[lang];
   return (
     <section className="py-14 border-y border-slate-200/60 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <p className="text-center text-xs font-semibold uppercase tracking-widest text-slate-400 mb-10">
-          Marcas líderes que representamos
+          {t.heading}
         </p>
         <div className="flex flex-wrap lg:flex-nowrap items-center justify-center gap-x-6 gap-y-8 sm:gap-x-8 lg:gap-x-6 xl:gap-x-10">
           {brands.map((b) => {
             const logo = (
               <Image
                 src={b.src}
-                alt={`Logo ${b.name}`}
+                alt={t.logo(b.name)}
                 fill
                 className="object-contain"
                 sizes="185px"

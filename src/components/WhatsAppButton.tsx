@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import type { Lang } from "@/i18n";
+import { whatsappHref } from "@/i18n";
 
-const WHATSAPP = "https://wa.me/5491159041115?text=Hola%2C%20quisiera%20consultar%20sobre%20sus%20productos.";
-
-export default function WhatsAppButton() {
+export default function WhatsAppButton({ lang = "es" }: { lang?: Lang }) {
+  const WHATSAPP = whatsappHref(lang);
+  const label = lang === "en" ? "Chat on WhatsApp" : "Consultar por WhatsApp";
   const [hovered, setHovered] = useState(false);
 
   return (
@@ -12,14 +14,14 @@ export default function WhatsAppButton() {
       href={WHATSAPP}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Consultar por WhatsApp"
+      aria-label={label}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       className="fixed bottom-6 right-6 z-50 flex items-center gap-3 group"
     >
       {hovered && (
         <span className="rounded-xl bg-white border border-slate-200 shadow-md px-3 py-2 text-sm font-medium text-slate-800 whitespace-nowrap">
-          Consultar por WhatsApp
+          {label}
         </span>
       )}
       <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-green-500 shadow-lg shadow-green-500/40 hover:bg-green-400 hover:scale-110 transition-all duration-200">

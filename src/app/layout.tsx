@@ -54,6 +54,10 @@ export const metadata: Metadata = {
   manifest: "/manifest.json",
   alternates: {
     canonical: "/",
+    languages: {
+      "es-AR": "/",
+      en: "/en",
+    },
   },
   appleWebApp: {
     capable: true,

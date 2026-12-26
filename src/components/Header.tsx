@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Menu, X, Phone, Mail, MapPin, Clock, ChevronDown } from "lucide-react";
+import { Menu, X, Phone, Mail, MapPin, Clock, ChevronDown, Home, Globe } from "lucide-react";
 import Link from "next/link";
+import type { Lang } from "@/i18n";
+import { homeHref, sectionHref, productHref, whatsappHref } from "@/i18n";
 
 // ── Datos reales (mismos que Contacto / Footer) ──
-const WHATSAPP =
-  "https://wa.me/5491159041115?text=Hola%2C%20quisiera%20consultar%20sobre%20sus%20productos.";
 const WHATSAPP_NUM = "+54 9 11 5904-1115";
 const TEL = "011 4717-5151";
 const TEL_HREF = "tel:+541147175151";
@@ -14,26 +14,30 @@ const EMAIL = "bandax@bandax.com";
 const DIRECCION = "Edison 2439, Martínez, Buenos Aires";
 const MAPS =
   "https://www.google.com/maps/search/?api=1&query=Edison+2439,+Martinez,+Buenos+Aires,+Argentina";
-const HORARIO = "Lunes a Viernes de 8.30 a 17.30 hs";
 
 const productLinks = [
-  { href: "/productos/bandas-transportadoras", label: "Bandas Transportadoras y de Proceso" },
-  { href: "/productos/bandas-modulares",       label: "Bandas Plásticas Modulares" },
-  { href: "/productos/bandas-poliuretano",     label: "Bandas de Poliuretano de Tracción Positiva" },
-  { href: "/productos/correas-planas",         label: "Correas Planas de Transmisión" },
-  { href: "/productos/correas-transmision",    label: "Correas de Transmisión de Potencia" },
-  { href: "/productos/correas-termosoldables", label: "Correas y Cordones Termosoldables" },
-  { href: "/productos/correas-posicionamiento",label: "Correas de Transporte de Posicionamiento Lineal" },
-  { href: "/productos/grampas",                label: "Sistemas de Grampas" },
-  { href: "/productos/proteccion-personal",    label: "Elementos de Protección Personal" },
+  { slug: "bandas-transportadoras", label: { es: "Bandas Transportadoras y de Proceso", en: "Conveyor and Process Belts" } },
+  { slug: "bandas-modulares",       label: { es: "Bandas Plásticas Modulares", en: "Modular Plastic Belts" } },
+  { slug: "bandas-poliuretano",     label: { es: "Bandas de Poliuretano de Tracción Positiva", en: "Positive-Drive Polyurethane Belts" } },
+  { slug: "correas-planas",         label: { es: "Correas Planas de Transmisión", en: "Flat Power Transmission Belts" } },
+  { slug: "correas-transmision",    label: { es: "Correas de Transmisión de Potencia", en: "Power Transmission Belts" } },
+  { slug: "correas-termosoldables", label: { es: "Correas y Cordones Termosoldables", en: "Weldable Belts and Round Cords" } },
+  { slug: "correas-posicionamiento",label: { es: "Correas de Transporte de Posicionamiento Lineal", en: "Linear Positioning Timing Belts" } },
+  { slug: "grampas",                label: { es: "Sistemas de Grampas", en: "Belt Fastener Systems" } },
+  { slug: "proteccion-personal",    label: { es: "Elementos de Protección Personal", en: "Personal Protective Equipment" } },
 ];
 
 const navLinks = [
-  { href: "/#ventajas",  label: "Ventajas" },
-  { href: "/#nosotros",  label: "Nosotros" },
-  { href: "/#faq",       label: "Preguntas" },
-  { href: "/#contacto",  label: "Contacto" },
+  { id: "ventajas", label: { es: "Ventajas", en: "Advantages" } },
+  { id: "nosotros", label: { es: "Nosotros", en: "About" } },
+  { id: "faq",      label: { es: "Preguntas", en: "FAQ" } },
+  { id: "contacto", label: { es: "Contacto", en: "Contact" } },
 ];
+
+const copy = {
+  es: { products: "Productos", home: "Inicio", menu: "Menú", horario: "Lunes a Viernes de 8.30 a 17.30 hs" },
+  en: { products: "Products", home: "Home", menu: "Menu", horario: "Monday to Friday, 8:30 to 17:30" },
+} as const;
 
 function WhatsAppIcon({ className = "" }: { className?: string }) {
   return (
@@ -59,7 +63,24 @@ function InstagramIcon() {
   );
 }
 
-export default function Header() {
+// Selector de idioma ES / EN. El actual queda resaltado; el otro linkea a su home.
+function LangSwitch({ lang }: { lang: Lang }) {
+  const base = "px-1.5 transition-colors";
+  const active = "text-blue-700 font-bold";
+  const idle = "text-slate-400 hover:text-slate-700 font-semibold";
+  return (
+    <div className="flex items-center gap-1 text-sm">
+      <Globe size={15} className="text-slate-400 mr-0.5" aria-hidden="true" />
+      <Link href="/" aria-label="Español" className={`${base} ${lang === "es" ? active : idle}`}>ES</Link>
+      <span className="text-slate-300">/</span>
+      <Link href="/en" aria-label="English" className={`${base} ${lang === "en" ? active : idle}`}>EN</Link>
+    </div>
+  );
+}
+
+export default function Header({ lang = "es" }: { lang?: Lang }) {
+  const t = copy[lang];
+  const WHATSAPP = whatsappHref(lang);
   const [open, setOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
 
@@ -94,7 +115,7 @@ export default function Header() {
             <span className="h-4 w-px bg-white/15" />
             <span className="flex items-center gap-1.5 text-white/70">
               <Clock size={14} className="text-blue-300" />
-              <span>{HORARIO}</span>
+              <span>{t.horario}</span>
             </span>
           </div>
         </div>
@@ -105,13 +126,23 @@ export default function Header() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-14 items-center">
 
+            {/* Botón de inicio (desktop) */}
+            <Link
+              href={homeHref(lang)}
+              aria-label={t.home}
+              title={t.home}
+              className="hidden lg:flex items-center justify-center rounded-lg p-2 text-slate-600 hover:text-blue-700 hover:bg-slate-100 transition-colors"
+            >
+              <Home size={20} />
+            </Link>
+
             {/* Nav desktop (barra, no burbujas) */}
             <nav className="hidden lg:flex items-center gap-8 mx-auto">
 
               {/* Productos con dropdown */}
               <div className="group relative h-14 flex items-center">
                 <button className="flex items-center gap-1 text-lg font-extrabold text-slate-800 hover:text-blue-700 transition-colors">
-                  Productos
+                  {t.products}
                   <ChevronDown size={15} className="transition-transform duration-200 group-hover:rotate-180" />
                 </button>
 
@@ -119,11 +150,11 @@ export default function Header() {
                   <div className="rounded-2xl bg-white/95 backdrop-blur-xl shadow-xl border border-slate-100 py-2 overflow-hidden">
                     {productLinks.map((p) => (
                       <Link
-                        key={p.href}
-                        href={p.href}
+                        key={p.slug}
+                        href={productHref(lang, p.slug)}
                         className="block px-5 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors"
                       >
-                        {p.label}
+                        {p.label[lang]}
                       </Link>
                     ))}
                   </div>
@@ -131,31 +162,48 @@ export default function Header() {
               </div>
 
               {navLinks.map((l) => {
-                const emphasized = l.href === "/#contacto";
+                const emphasized = l.id === "contacto";
                 return (
                   <a
-                    key={l.href}
-                    href={l.href}
+                    key={l.id}
+                    href={sectionHref(lang, l.id)}
                     className={`whitespace-nowrap transition-colors hover:text-blue-700 ${
                       emphasized
                         ? "text-lg font-extrabold text-slate-800"
                         : "text-base font-medium text-slate-600"
                     }`}
                   >
-                    {l.label}
+                    {l.label[lang]}
                   </a>
                 );
               })}
             </nav>
 
-            {/* Toggle mobile */}
-            <button
-              className="lg:hidden ml-auto rounded-lg p-2 text-slate-700 hover:bg-slate-100 transition-colors"
-              onClick={() => setOpen(!open)}
-              aria-label="Menú"
+            {/* Selector de idioma (desktop) */}
+            <div className="hidden lg:flex items-center">
+              <LangSwitch lang={lang} />
+            </div>
+
+            {/* Botón de inicio (mobile) */}
+            <Link
+              href={homeHref(lang)}
+              aria-label={t.home}
+              className="lg:hidden rounded-lg p-2 text-slate-700 hover:bg-slate-100 transition-colors"
             >
-              {open ? <X size={24} /> : <Menu size={24} />}
-            </button>
+              <Home size={22} />
+            </Link>
+
+            {/* Idioma + toggle (mobile) */}
+            <div className="lg:hidden ml-auto flex items-center gap-1">
+              <LangSwitch lang={lang} />
+              <button
+                className="rounded-lg p-2 text-slate-700 hover:bg-slate-100 transition-colors"
+                onClick={() => setOpen(!open)}
+                aria-label={t.menu}
+              >
+                {open ? <X size={24} /> : <Menu size={24} />}
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -169,7 +217,7 @@ export default function Header() {
             className="w-full flex items-center justify-between rounded-lg px-4 py-3 text-base font-extrabold text-slate-800 hover:bg-slate-50 transition-colors"
             onClick={() => setProductsOpen(!productsOpen)}
           >
-            Productos
+            {t.products}
             <ChevronDown
               size={18}
               className={`text-slate-400 transition-transform duration-200 ${productsOpen ? "rotate-180" : ""}`}
@@ -179,12 +227,12 @@ export default function Header() {
             <div className="ml-4 mb-1 flex flex-col">
               {productLinks.map((p) => (
                 <Link
-                  key={p.href}
-                  href={p.href}
+                  key={p.slug}
+                  href={productHref(lang, p.slug)}
                   onClick={closeMenu}
                   className="block rounded-lg px-4 py-2.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-blue-700 transition-colors"
                 >
-                  {p.label}
+                  {p.label[lang]}
                 </Link>
               ))}
             </div>
@@ -193,17 +241,17 @@ export default function Header() {
           {/* Resto del nav */}
           <nav className="flex flex-col">
             {navLinks.map((l) => {
-              const emphasized = l.href === "/#contacto";
+              const emphasized = l.id === "contacto";
               return (
                 <a
-                  key={l.href}
-                  href={l.href}
+                  key={l.id}
+                  href={sectionHref(lang, l.id)}
                   onClick={closeMenu}
                   className={`rounded-lg px-4 py-3 text-base transition-colors hover:bg-slate-50 hover:text-blue-700 ${
                     emphasized ? "font-extrabold text-slate-800" : "font-medium text-slate-700"
                   }`}
                 >
-                  {l.label}
+                  {l.label[lang]}
                 </a>
               );
             })}
@@ -229,7 +277,7 @@ export default function Header() {
             </a>
             <span className="flex items-center gap-2.5 text-slate-500">
               <Clock size={16} className="text-slate-400 shrink-0" />
-              {HORARIO}
+              {t.horario}
             </span>
             <div className="flex items-center gap-4 pt-1">
               <a href="https://www.facebook.com/Bandax.SA" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="text-slate-400 hover:text-slate-600 transition-colors">

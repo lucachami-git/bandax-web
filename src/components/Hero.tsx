@@ -3,15 +3,41 @@
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { ArrowRight, CheckCircle, ChevronLeft, ChevronRight } from "lucide-react";
+import type { Lang } from "@/i18n";
+import { whatsappHref } from "@/i18n";
 
-const WHATSAPP =
-  "https://wa.me/5491159041115?text=Hola%2C%20quisiera%20consultar%20sobre%20sus%20productos.";
-
-const highlights = [
-  "Stock permanente listo para entregar",
-  "Asesoramiento técnico especializado",
-  "Soluciones a medida para su industria",
-];
+const copy = {
+  es: {
+    badge: "Más de 30 años de experiencia industrial",
+    tagline: "Bandas y correas para la industria",
+    highlights: [
+      "Stock permanente listo para entregar",
+      "Asesoramiento técnico especializado",
+      "Soluciones a medida para su industria",
+    ],
+    ctaProducts: "Ver productos",
+    ctaQuote: "Pedir presupuesto",
+    prev: "Imagen anterior",
+    next: "Imagen siguiente",
+    goTo: (n: number) => `Ir a la imagen ${n}`,
+    alt: "Soluciones industriales de bandas y correas Bandax",
+  },
+  en: {
+    badge: "Over 30 years of industrial experience",
+    tagline: "Belts and conveyors for industry",
+    highlights: [
+      "Permanent stock ready to ship",
+      "Specialized technical advice",
+      "Custom solutions for your industry",
+    ],
+    ctaProducts: "View products",
+    ctaQuote: "Request a quote",
+    prev: "Previous image",
+    next: "Next image",
+    goTo: (n: number) => `Go to image ${n}`,
+    alt: "Bandax industrial belts and conveyor solutions",
+  },
+} as const;
 
 const slides = [
   "/images/hero/hero-1.jpg",
@@ -22,7 +48,10 @@ const slides = [
 
 const INTERVAL = 5000;
 
-export default function Hero() {
+export default function Hero({ lang = "es" }: { lang?: Lang }) {
+  const t = copy[lang];
+  const WHATSAPP = whatsappHref(lang);
+  const productsHref = lang === "en" ? "/en#productos" : "#productos";
   const [index, setIndex] = useState(0);
 
   const go = useCallback(
@@ -43,7 +72,7 @@ export default function Hero() {
           <Image
             key={src}
             src={src}
-            alt="Soluciones industriales de bandas y correas Bandax"
+            alt={t.alt}
             fill
             className={`object-cover transition-opacity duration-700 ${
               i === index ? "opacity-100" : "opacity-0"
@@ -64,7 +93,7 @@ export default function Hero() {
         <div className="relative h-full mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-orange-400/40 bg-orange-500/15 px-4 py-1.5 text-sm font-medium text-orange-100 mb-6 backdrop-blur-sm [text-shadow:0_1px_6px_rgba(0,0,0,0.5)]">
             <span className="h-2 w-2 rounded-full bg-orange-400 animate-pulse" />
-            Más de 30 años de experiencia industrial
+            {t.badge}
           </div>
 
           {/* Logo centrado (wordmark Bandax) */}
@@ -77,11 +106,11 @@ export default function Hero() {
 
           {/* Tagline en una sola línea, debajo del logo */}
           <h1 className="mt-5 whitespace-nowrap text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-orange-400 [text-shadow:0_2px_12px_rgba(0,0,0,0.75)]">
-            Bandas y correas para la industria
+            {t.tagline}
           </h1>
 
           <ul className="mt-7 hidden sm:flex flex-nowrap justify-center gap-x-6 whitespace-nowrap">
-            {highlights.map((h) => (
+            {t.highlights.map((h) => (
               <li key={h} className="flex items-center gap-2 text-white text-sm [text-shadow:0_1px_8px_rgba(0,0,0,0.75)]">
                 <CheckCircle size={16} className="text-orange-400 shrink-0 drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]" />
                 <span>{h}</span>
@@ -91,10 +120,10 @@ export default function Hero() {
 
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <a
-              href="#productos"
+              href={productsHref}
               className="inline-flex items-center gap-2 rounded-full bg-blue-600 hover:bg-blue-500 px-7 py-3.5 text-base font-semibold text-white transition-all shadow-lg shadow-blue-900/40 hover:-translate-y-0.5"
             >
-              Ver productos
+              {t.ctaProducts}
               <ArrowRight size={18} />
             </a>
             <a
@@ -103,7 +132,7 @@ export default function Hero() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 hover:bg-white/10 px-7 py-3.5 text-base font-semibold text-white backdrop-blur-sm transition-all hover:-translate-y-0.5"
             >
-              Pedir presupuesto
+              {t.ctaQuote}
             </a>
           </div>
         </div>
@@ -111,14 +140,14 @@ export default function Hero() {
         {/* Flechas */}
         <button
           onClick={() => go(-1)}
-          aria-label="Imagen anterior"
+          aria-label={t.prev}
           className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 grid place-items-center h-10 w-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white backdrop-blur-sm transition-colors"
         >
           <ChevronLeft size={20} />
         </button>
         <button
           onClick={() => go(1)}
-          aria-label="Imagen siguiente"
+          aria-label={t.next}
           className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 grid place-items-center h-10 w-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white backdrop-blur-sm transition-colors"
         >
           <ChevronRight size={20} />
@@ -130,7 +159,7 @@ export default function Hero() {
             <button
               key={i}
               onClick={() => setIndex(i)}
-              aria-label={`Ir a la imagen ${i + 1}`}
+              aria-label={t.goTo(i + 1)}
               className={`h-2 rounded-full transition-all ${
                 i === index ? "w-7 bg-orange-400" : "w-2 bg-white/50 hover:bg-white/80"
               }`}

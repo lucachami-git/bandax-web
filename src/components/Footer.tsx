@@ -1,33 +1,66 @@
 import Image from "next/image";
+import type { Lang } from "@/i18n";
+import { homeHref, sectionHref, whatsappHref } from "@/i18n";
 
-const navProducts = [
-  "Bandas Transportadoras",
-  "Bandas Modulares",
-  "Bandas de Poliuretano",
-  "Correas Planas",
-  "Correas de Transmisión",
-  "Correas Termosoldables",
-  "Posicionamiento Lineal",
-  "Sistemas de Grampas",
-];
+const navProducts = {
+  es: [
+    "Bandas Transportadoras", "Bandas Modulares", "Bandas de Poliuretano",
+    "Correas Planas", "Correas de Transmisión", "Correas Termosoldables",
+    "Posicionamiento Lineal", "Sistemas de Grampas",
+  ],
+  en: [
+    "Conveyor Belts", "Modular Belts", "Polyurethane Belts",
+    "Flat Belts", "Transmission Belts", "Weldable Belts",
+    "Linear Positioning", "Fastener Systems",
+  ],
+} as const;
 
-const navCompany = [
-  { label: "Nosotros", href: "#nosotros" },
-  { label: "Ventajas", href: "#ventajas" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Contacto", href: "#contacto" },
-];
+const navCompany = {
+  es: [
+    { label: "Nosotros", id: "nosotros" },
+    { label: "Ventajas", id: "ventajas" },
+    { label: "FAQ", id: "faq" },
+    { label: "Contacto", id: "contacto" },
+  ],
+  en: [
+    { label: "About", id: "nosotros" },
+    { label: "Advantages", id: "ventajas" },
+    { label: "FAQ", id: "faq" },
+    { label: "Contact", id: "contacto" },
+  ],
+} as const;
 
-const WHATSAPP = "https://wa.me/5491159041115?text=Hola%2C%20quisiera%20consultar%20sobre%20sus%20productos.";
+const copy = {
+  es: {
+    tagline: "Soluciones industriales en bandas y correas de transmisión. Buenos Aires, Argentina.",
+    products: "Productos",
+    company: "Empresa",
+    contact: "Contacto",
+    delivery: "Entrega local inmediata · Envíos a todo el país",
+    rights: "Todos los derechos reservados.",
+    keywords: "Bandas transportadoras · Correas de transmisión · Soluciones industriales",
+  },
+  en: {
+    tagline: "Industrial solutions in belts and power transmission belts. Buenos Aires, Argentina.",
+    products: "Products",
+    company: "Company",
+    contact: "Contact",
+    delivery: "Immediate local delivery · Nationwide shipping",
+    rights: "All rights reserved.",
+    keywords: "Conveyor belts · Power transmission belts · Industrial solutions",
+  },
+} as const;
 
-export default function Footer() {
+export default function Footer({ lang = "es" }: { lang?: Lang }) {
+  const t = copy[lang];
+  const WHATSAPP = whatsappHref(lang);
   return (
     <footer className="bg-white border-t border-slate-200">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <a href="#inicio" className="flex items-center mb-4">
+            <a href={homeHref(lang)} className="flex items-center mb-4">
               <Image
                 src="/Bandax-Logo.png"
                 alt="Bandax Argentina"
@@ -37,8 +70,7 @@ export default function Footer() {
               />
             </a>
             <p className="text-sm text-slate-500 leading-relaxed">
-              Soluciones industriales en bandas y correas de transmisión. Buenos
-              Aires, Argentina.
+              {t.tagline}
             </p>
             <a
               href={WHATSAPP}
@@ -53,13 +85,13 @@ export default function Footer() {
           {/* Products */}
           <div>
             <h4 className="text-xs font-semibold uppercase tracking-widest text-slate-800 mb-4">
-              Productos
+              {t.products}
             </h4>
             <ul className="flex flex-col gap-2">
-              {navProducts.map((p) => (
+              {navProducts[lang].map((p) => (
                 <li key={p}>
                   <a
-                    href="#productos"
+                    href={sectionHref(lang, "productos")}
                     className="text-sm text-slate-500 hover:text-slate-900 transition-colors"
                   >
                     {p}
@@ -72,13 +104,13 @@ export default function Footer() {
           {/* Company */}
           <div>
             <h4 className="text-xs font-semibold uppercase tracking-widest text-slate-800 mb-4">
-              Empresa
+              {t.company}
             </h4>
             <ul className="flex flex-col gap-2">
-              {navCompany.map((l) => (
-                <li key={l.href}>
+              {navCompany[lang].map((l) => (
+                <li key={l.id}>
                   <a
-                    href={l.href}
+                    href={sectionHref(lang, l.id)}
                     className="text-sm text-slate-500 hover:text-slate-900 transition-colors"
                   >
                     {l.label}
@@ -91,7 +123,7 @@ export default function Footer() {
           {/* Contact */}
           <div>
             <h4 className="text-xs font-semibold uppercase tracking-widest text-slate-800 mb-4">
-              Contacto
+              {t.contact}
             </h4>
             <ul className="flex flex-col gap-2 text-sm text-slate-500">
               <li>bandax@bandax.com</li>
@@ -106,7 +138,7 @@ export default function Footer() {
                 </a>
               </li>
               <li className="pt-1">
-                Entrega local inmediata · Envíos a todo el país
+                {t.delivery}
               </li>
             </ul>
           </div>
@@ -114,11 +146,10 @@ export default function Footer() {
 
         <div className="mt-16 pt-8 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-slate-500">
-            © {new Date().getFullYear()} Bandax Argentina. Todos los derechos
-            reservados.
+            © {new Date().getFullYear()} Bandax Argentina. {t.rights}
           </p>
           <p className="text-xs text-slate-400">
-            Bandas transportadoras · Correas de transmisión · Soluciones industriales
+            {t.keywords}
           </p>
         </div>
       </div>
