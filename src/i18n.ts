@@ -12,14 +12,9 @@ export const homeHref = (lang: Lang): string => (lang === "en" ? "/en" : "/");
 export const sectionHref = (lang: Lang, id: string): string =>
   `${homeHref(lang)}#${id}`;
 
-/**
- * Link a una página de producto.
- * Etapa 1: el detalle de producto existe solo en español, así que por ahora
- * ambos idiomas apuntan a /productos/<slug>. (La versión /en/productos llegará
- * en una próxima tanda.)
- */
-export const productHref = (_lang: Lang, slug: string): string =>
-  `/productos/${slug}`;
+/** Link a una página de detalle de producto, en el idioma correspondiente. */
+export const productHref = (lang: Lang, slug: string): string =>
+  lang === "en" ? `/en/productos/${slug}` : `/productos/${slug}`;
 
 /** URL de WhatsApp con el mensaje pre-cargado en el idioma correspondiente. */
 export const whatsappHref = (lang: Lang): string => {

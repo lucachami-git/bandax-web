@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Menu, X, Phone, Mail, MapPin, Clock, ChevronDown, Home, Globe } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { Lang } from "@/i18n";
 import { homeHref, sectionHref, productHref, whatsappHref } from "@/i18n";
 
@@ -63,17 +64,23 @@ function InstagramIcon() {
   );
 }
 
-// Selector de idioma ES / EN. El actual queda resaltado; el otro linkea a su home.
+// Selector de idioma ES / EN. El actual queda resaltado; el otro linkea a la
+// página equivalente (home ↔ /en, /productos/x ↔ /en/productos/x).
 function LangSwitch({ lang }: { lang: Lang }) {
+  const pathname = usePathname() || "/";
+  const isEn = pathname === "/en" || pathname.startsWith("/en/");
+  const toEn = isEn ? pathname : pathname === "/" ? "/en" : `/en${pathname}`;
+  const toEs = isEn ? pathname.slice(3) || "/" : pathname;
+
   const base = "px-1.5 transition-colors";
   const active = "text-blue-700 font-bold";
   const idle = "text-slate-400 hover:text-slate-700 font-semibold";
   return (
     <div className="flex items-center gap-1 text-sm">
       <Globe size={15} className="text-slate-400 mr-0.5" aria-hidden="true" />
-      <Link href="/" aria-label="Español" className={`${base} ${lang === "es" ? active : idle}`}>ES</Link>
+      <Link href={toEs} aria-label="Español" className={`${base} ${lang === "es" ? active : idle}`}>ES</Link>
       <span className="text-slate-300">/</span>
-      <Link href="/en" aria-label="English" className={`${base} ${lang === "en" ? active : idle}`}>EN</Link>
+      <Link href={toEn} aria-label="English" className={`${base} ${lang === "en" ? active : idle}`}>EN</Link>
     </div>
   );
 }
