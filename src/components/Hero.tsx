@@ -96,13 +96,16 @@ export default function Hero({ lang = "es" }: { lang?: Lang }) {
             {t.badge}
           </div>
 
-          {/* Logo centrado (wordmark Bandax) */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/bandax-wordmark.svg"
-            alt="Bandax"
-            className="w-[280px] sm:w-[360px] lg:w-[430px] h-auto [filter:drop-shadow(0_3px_16px_rgba(0,0,0,0.55))]"
-          />
+          {/* Logo oficial Bandax sobre panel blanco (el logo es oscuro, necesita
+              fondo claro para leerse sobre la foto del hero) */}
+          <div className="rounded-2xl bg-white/95 px-7 py-4 sm:px-9 sm:py-5 shadow-xl shadow-black/30 backdrop-blur-sm">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/Bandax-Logo.png"
+              alt="Bandax"
+              className="w-[220px] sm:w-[290px] lg:w-[340px] h-auto"
+            />
+          </div>
 
           {/* Tagline en una sola línea, debajo del logo */}
           <h1 className="mt-5 whitespace-nowrap text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-orange-400 [text-shadow:0_2px_12px_rgba(0,0,0,0.75)]">
